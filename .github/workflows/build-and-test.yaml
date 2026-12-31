@@ -91,7 +91,7 @@ jobs:
         with:
           files: ./coverage/lcov.info
           disable_search: true
-          disable_telem: true # cspell:disable-line
+          disable_telem: true
           plugins: noop
           fail_ci_if_error: true
 
@@ -207,3 +207,6 @@ jobs:
       - name: Require the external test to pass
         if: needs.external-integration.result != 'success'
         run: exit 1
+
+  spelling:
+    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.3.0

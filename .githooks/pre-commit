@@ -2,5 +2,9 @@
 
 set -eu
 
-echo "Running spelling, formatting, and type checks..."
+echo "Running formatting and type checks..."
 pnpm run lint
+
+if command -v panini >/dev/null 2>&1; then
+	panini check --root .
+fi

@@ -46,7 +46,7 @@ examples. Follow the security requirements in [AGENTS.md](./AGENTS.md) and the
 ## 📝 Documentation Style
 
 Use British English (en-GB) spelling, emojis in project-authored Markdown
-headings at levels 1–3, and two-space indentation. Run cspell and keep the
+headings at levels 1–3, and two-space indentation. Run the Panini spelling check and keep the
 README, development guide, architecture, and requirements consistent with the
 actual implementation. Preserve external names, identifiers, and licence
 text as published.

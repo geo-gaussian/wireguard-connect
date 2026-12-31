@@ -15,8 +15,8 @@ pnpm run setup-hooks
 ```
 
 The setup command configures this checkout to run `.githooks/pre-commit`.
-The hook runs the lint script, which checks formatting, spelling, and
-TypeScript types.
+The hook runs the lint script for formatting and TypeScript types, and runs
+the Panini spelling check when available.
 
 Install lifecycle scripts are disabled in `pnpm-workspace.yaml` and `.npmrc`.
 Do not override this protection. Run project scripts explicitly, for example
@@ -30,7 +30,7 @@ from running another package manager.
 
 | Command                  | Purpose                                               |
 | :----------------------- | :---------------------------------------------------- |
-| `pnpm run lint`          | Check formatting, spelling, and TypeScript types.     |
+| `pnpm run lint`          | Check formatting and TypeScript types.                |
 | `pnpm test`              | Run the Jest tests.                                   |
 | `pnpm run test:coverage` | Generate unit test coverage in `coverage/`.           |
 | `pnpm run build`         | Bundle the main and post actions into `dist/`.        |
@@ -40,9 +40,10 @@ from running another package manager.
 `pnpm run test:coverage` runs the same Jest suite as `pnpm test`, so use it
 instead when a local coverage report is needed.
 
-Spelling checks enforce British English in project prose. Add narrowly scoped
-exceptions to `ignoreRegExpList` in `cspell.config.yaml` for external
-identifiers that must retain their published spelling.
+Spelling is checked in CI through the shared Panini workflow and enforces
+British English in project prose. Add narrowly scoped exceptions to
+`ignoreRegExpList` in `cspell.config.yaml` for external identifiers that must
+retain their published spelling.
 
 Tests in `tests/` cover tunnel platform commands with mocks, local HTTP
 responses, and release scripts using temporary local Git repositories. CI runs
