@@ -10,9 +10,8 @@
   },
   "scripts": {
     "setup-hooks": "node scripts/install-hooks.mts",
-    "lint": "pnpm run lint:format && pnpm run lint:spelling && pnpm run lint:types",
+    "lint": "pnpm run lint:format && pnpm run lint:types",
     "lint:format": "prettier --check \"**/*.{cjs,json,md,mjs,mts,ts,yaml,yml}\"",
-    "lint:spelling": "cspell --config cspell.config.yaml --no-progress \"**/*\"",
     "lint:types": "tsc --noEmit",
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
@@ -28,7 +27,6 @@
     "@types/jest": "30.0.0",
     "@types/node": "24.19.2",
     "@vercel/ncc": "0.45.0",
-    "cspell": "10.5.2",
     "jest": "30.5.2",
     "prettier": "3.10.1",
     "ts-jest": "29.4.15",

@@ -73,7 +73,8 @@ When implementing tunnel support:
   names, identifiers, and licence text as published.
 - Use the `.yaml` extension for project-authored YAML files.
 - Preserve the `.yml` filenames required by Spec Kit-managed assets.
-- Update docs when behaviour or development workflows change, and run cspell.
+- Update docs when behaviour or development workflows change, and run the Panini
+  spelling check.
 - Spec Kit-managed skills, scripts, templates, and workflows are generated
   assets; do not reformat or hand-edit them unless the Spec Kit workflow
   requires it.
