@@ -204,4 +204,12 @@ jobs:
         run: exit 1
 
   spelling:
-    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.3.0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+      - uses: geo-gaussian/panini/actions/spell-check@v0.5.0

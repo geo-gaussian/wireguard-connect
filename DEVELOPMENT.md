@@ -41,10 +41,10 @@ from running another package manager.
 100% statement, branch, function and line coverage for `src/`. CI runs the same
 coverage gate on every event.
 
-Spelling is checked in CI through the shared Panini workflow and enforces
+Spelling is checked in CI through the shared Panini action and enforces
 British English in project prose. Add narrowly scoped exceptions to
-`ignoreRegExpList` in `cspell.config.yaml` for external identifiers that must
-retain their published spelling.
+`ignore-patterns` in `panini.yaml` for external identifiers that must retain
+their published spelling.
 
 Tests in `tests/` cover tunnel platform commands with mocks, local HTTP
 responses, and release scripts using temporary local Git repositories. CI runs
@@ -197,9 +197,11 @@ other peers, runners, or future runs.
 
 ## 🧭 Spec Kit
 
-The repository includes Spec Kit templates, scripts, and Copilot skills. For
-feature work, start with `/speckit-specify`; use `/speckit-plan`,
-`/speckit-tasks`, and `/speckit-implement` to continue the workflow. Update the
+The repository includes Spec Kit templates, scripts, and Copilot skills, plus
+module-owned portable skills installed under `.agents/skills/` with provenance
+metadata; do not edit those copies locally. For feature work, start with
+`/speckit-specify`; use `/speckit-plan`, `/speckit-tasks`, and
+`/speckit-implement` to continue the workflow. Update the
 constitution through `/speckit-constitution` when project principles change.
 
 Spec Kit requires its managed workflow to retain the `workflow.yml` filename;
