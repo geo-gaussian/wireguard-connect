@@ -62,12 +62,7 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
-      - name: Test
-        if: env.REPORT_COVERAGE != 'true'
-        run: pnpm test
-
       - name: Test with coverage
-        if: env.REPORT_COVERAGE == 'true'
         run: pnpm run test:coverage
 
       - name: Audit production dependencies
