@@ -1,0 +1,8 @@
+spell-overrides:
+  ignore-paths:
+    - panini.yaml
+    - .agents/skills/**
+  dictionaries:
+    project-terms: .panini/project-terms.txt
+  ignore-patterns:
+    - '/^\s*color\s*:/gm'
