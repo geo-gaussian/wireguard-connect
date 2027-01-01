@@ -59,7 +59,7 @@ When implementing tunnel support:
 - Add focused tests for new behaviour and its failure cases.
 - Add unit tests for every new platform command or validation rule, mocking
   `@actions/exec` and filesystem operations as appropriate.
-- Run `pnpm run lint`, `pnpm test`, and `pnpm run build` for code changes.
+- Run `pnpm run lint`, `pnpm run test:coverage`, and `pnpm run build` for code changes; maintain 100% unit coverage for `src/`.
 - Keep release-tag `dist/` output synchronised with the TypeScript source.
 - Do not claim real-runner integration coverage based on mocked unit tests.
 

@@ -32,13 +32,14 @@ from running another package manager.
 | :----------------------- | :---------------------------------------------------- |
 | `pnpm run lint`          | Check formatting and TypeScript types.                |
 | `pnpm test`              | Run the Jest tests.                                   |
-| `pnpm run test:coverage` | Generate unit test coverage in `coverage/`.           |
+| `pnpm run test:coverage` | Run tests and enforce 100% unit coverage.             |
 | `pnpm run build`         | Bundle the main and post actions into `dist/`.        |
 | `pnpm run format`        | Apply Prettier formatting to supported project files. |
 | `pnpm run setup-hooks`   | Configure the local Git pre-commit hook.              |
 
-`pnpm run test:coverage` runs the same Jest suite as `pnpm test`, so use it
-instead when a local coverage report is needed.
+`pnpm run test:coverage` runs the same Jest suite as `pnpm test` and enforces
+100% statement, branch, function and line coverage for `src/`. CI runs the same
+coverage gate on every event.
 
 Spelling is checked in CI through the shared Panini workflow and enforces
 British English in project prose. Add narrowly scoped exceptions to
