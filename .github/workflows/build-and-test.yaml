@@ -6,7 +6,7 @@ on:
     tags: ['v*']
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
     inputs:
       run-external-integration-tests:
@@ -44,6 +44,15 @@ jobs:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
           persist-credentials: false
+
+      - uses: geo-gaussian/.github/actions/pull-request-description@v1.0.0
+        if: github.event_name == 'pull_request'
+        with:
+          title: ${{ github.event.pull_request.title }}
+          body: ${{ github.event.pull_request.body }}
+          author: ${{ github.event.pull_request.user.login }}
+          is-draft: ${{ github.event.pull_request.draft }}
+          action: ${{ github.event.action }}
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v6

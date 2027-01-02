@@ -11,4 +11,5 @@ ts-jest
 urandom
 vars
 veth
+TNNN
 wgcpeer
